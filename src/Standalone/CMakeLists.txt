@@ -24,9 +24,9 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt5Core REQUIRED)
-find_package(Qt5Gui REQUIRED)
-find_package(Qt5Widgets REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Gui)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
@@ -155,18 +155,17 @@ add_executable(es2standalone
 )
 
 if (${CMAKE_VERSION} LESS 3.0)
-    qt5_wrap_ui(FORMS ${UI_FILES})
+    qt6_wrap_ui(FORMS ${UI_FILES})
     add_custom_target(uic_cmake28_compat ALL DEPENDS ${FORMS})
 endif()
 
 set_target_properties(es2standalone  PROPERTIES OUTPUT_NAME "epsonscan2")
 
-target_link_libraries(es2standalone ${QT_LIBRARIES}
+target_link_libraries(es2standalone Qt6::Widgets
 	pthread
 	dl	
 	commonutility
 )
 
-QT5_USE_MODULES(es2standalone Widgets)
 install(TARGETS es2standalone DESTINATION "${EPSON_INSTALL_ROOT}/usr/bin")
 

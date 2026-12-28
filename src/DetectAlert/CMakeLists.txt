@@ -24,9 +24,9 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt5Core REQUIRED)
-find_package(Qt5Gui REQUIRED)
-find_package(Qt5Widgets REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Gui)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 INCLUDE_DIRECTORIES(
 ../
@@ -49,18 +49,17 @@ add_executable(detectalert
 )
 
 if (${CMAKE_VERSION} LESS 3.0)
-    qt5_wrap_ui(FORMS ${UI_FILES})
+    qt6_wrap_ui(FORMS ${UI_FILES})
 endif()
 
 set_target_properties(detectalert PROPERTIES OUTPUT_NAME "detectalert")
 
-target_link_libraries(detectalert ${QT_LIBRARIES}
+target_link_libraries(detectalert Qt6::Widgets
 	pthread
 	dl
 	${Boost_LIBRARIES}	
 	commonutility
 )
 
-QT5_USE_MODULES(detectalert Widgets)
 install(TARGETS detectalert DESTINATION "${EPSON_INSTALL_ROOT}${EPSON_INSTALL_PATH}")
 

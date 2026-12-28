@@ -34,7 +34,7 @@ void ContinuousScanDialog::Initialize(QString message, DoubleFeedMode dialog_typ
 
     //文字色を変更
     QPalette pal = ui->noimage_label->palette();
-    pal.setColor(QPalette::Foreground, QColor("#FFFFFF"));
+    pal.setColor(QPalette::WindowText, QColor("#FFFFFF"));
     ui->noimage_label->setPalette(pal);
 
     this->ChangeStrings(dialog_type, message);

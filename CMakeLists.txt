@@ -40,9 +40,9 @@ set(EPSON_VERSION -1.0.0.0-1)
 endif()
 
 SET(CMAKE_C_FLAGS_DEBUG "-g -O0")
-SET(CMAKE_CXX_FLAGS_DEBUG "-g -std=c++11 -O0")
+SET(CMAKE_CXX_FLAGS_DEBUG "-g -std=c++17 -O0")
 SET(CMAKE_C_FLAGS_RELEASE "-O3")
-SET(CMAKE_CXX_FLAGS_RELEASE "-O3 -std=c++11")
+SET(CMAKE_CXX_FLAGS_RELEASE "-O3 -std=c++17")
 
 ### Boost settings ########
 

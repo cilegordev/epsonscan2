@@ -1,7 +1,8 @@
 #include "detectalert.h"
 #include "translationstring.h"
 
-#include <QDesktopWidget>
+#include <QScreen>
+#include <QGuiApplication>
 #include <QGridLayout>
 #include <QSpacerItem>
 #include <QDir>
@@ -38,7 +39,7 @@ void DetectAlert::CustomMessageBox(QString dialog_title, QString message, QStrin
         //IconType icon = Information;
         QMessageBox msgBox(this);
 
-        QDesktopWidget desktop_info;
+        const QRect desktop_info = QGuiApplication::primaryScreen()->geometry();
 
         msgBox.setIconPixmap(QPixmap(":/escan2_app.pngn"));
         msgBox.setText(message);

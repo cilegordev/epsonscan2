@@ -1185,7 +1185,7 @@ void ImageEditView::pdfDialog()
         QImage rotateImages[getItemCount()];
         for(int i=0; i < getItemCount(); i++)
         {
-            rotateImages[i] = m_originalImages[i].transformed(QMatrix().rotate(((QGraphicsPixmapItem*)m_orderItem[i])->rotation()));
+            rotateImages[i] = m_originalImages[i].transformed(QTransform().rotate(((QGraphicsPixmapItem*)m_orderItem[i])->rotation()));
             QSize size = rotateImages[i].size();
             size.scale(rect.size(), Qt::KeepAspectRatio);
             painter.setViewport(rect.x(), rect.y(), size.width(), size.height());

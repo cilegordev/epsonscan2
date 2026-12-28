@@ -43,7 +43,7 @@ void RotateImage::Rotate(std::string image_path, int angle, ImageFormat format, 
 
     QImage srcImg(image_path.c_str());
     QPoint center = srcImg.rect().center();
-    QMatrix matrix;
+    QTransform matrix;
     matrix.translate(center.x(), center.y());
     matrix.rotate(angle);
     QImage dstImg = srcImg.transformed(matrix);

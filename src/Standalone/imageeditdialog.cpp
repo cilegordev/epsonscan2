@@ -10,7 +10,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 //#include <math.h>
-#include <QMatrix>
+#include <QTransform>
 #include <QTransform>
 #include <QMimeData>
 #include <QAbstractScrollArea>

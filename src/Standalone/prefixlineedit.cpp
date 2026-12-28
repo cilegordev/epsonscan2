@@ -1,3 +1,4 @@
+#include <QRegularExpression>
 #include "mainwindow.h"
 
 PrefixLineedit::PrefixLineedit(QWidget *parent) :
@@ -17,8 +18,8 @@ void PrefixLineedit::initialize(std::string default_prefix){
 QString PrefixLineedit::set_prefix(QString prefix){
 
     //入力制限文字チェック
-    QRegExp r1("^.*[/:.*?\"<>|].*");
-    if(r1.exactMatch(prefix) || prefix.indexOf("\\") != -1){
+    QRegularExpression r1("^.*[/:.*?\"<>|].*");
+    if(r1.match(prefix).hasMatch() || prefix.indexOf("\\") != -1){
         BanMessageBox();
         current_prefix = DEFAULT_PREFIX;
         this->setText(DEFAULT_PREFIX);

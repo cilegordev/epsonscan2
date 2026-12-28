@@ -106,7 +106,11 @@ static ESString GetPDFLibPath()
 }
 static ESString GetOCRCompPath()
 {
+    #ifdef EPSON_OCR_INSTALL_PATH
     return EPSON_OCR_INSTALL_PATH;
+#else
+    return "";
+#endif
 }
 
 bool SearchablePDFPlugin::IsAvailable()
