@@ -1,0 +1,8 @@
+NEWS -- an overview of user-visible changes with each release
+
+----------------------------------------------------------------------
+epsonscan2-6.7.94.0                                        (2026-11-13)
+----------------------------------------------------------------------
+ * Fix SANE scan cancellation on the first request during an active scan.
+   Thanks to JeffLepp for providing the fix:
+   https://github.com/JeffLepp/epsonscan2-sane-cancel-fix

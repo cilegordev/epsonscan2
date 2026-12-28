@@ -1,0 +1,39 @@
+
+  epsonscan2 - Acquisition d’image simple
+
+  Copyright (C) 2018  SEIKO EPSON CORPORATION
+
+Veuillez lire la licence et la déclaration de confidentialité (http://download.ebz.epson.net/ps/linux/).
+
+  RÉSUMÉ
+  =======
+    Ce logiciel fournit des applications permettant de transformer facilement des documents et images papier en formats plus adaptés au traitement informatique.
+
+    Il inclut un pilote natif pour un certain nombre de scanners EPSON ainsi qu’un pilote de compatibilité pour interagir avec les logiciels basés sur la norme SANE.
+
+
+  LICENCE
+  =========
+    Ce logiciel est distribué selon les termes de la GNU Lesser General Public License, version 2.1 ou, à votre choix, toute version ultérieure.
+    Une copie de cette licence se trouve dans le fichier ‘COPYING’.
+
+
+UTILISATION DU LOGICIEL
+==================
+  Le logiciel peut être lancé depuis une ligne de commande avec la commande epsonscan2. Cela sélectionnera automatiquement une application appropriée pour contrôler l’acquisition d’image et choisira le périphérique par défaut. L’interface graphique permet de sélectionner un autre périphérique si vous le souhaitez.
+
+  Si vous avez installé le logiciel à partir d’un paquet binaire, il est probable que le mainteneur du paquet ait intégré le logiciel dans le menu du bureau. Dans ce cas, vous pouvez probablement lancer l’interface graphique depuis ce menu.
+
+  PRISE EN CHARGE DU RÉSEAU
+  ---------------
+    La plupart, sinon la totalité, des périphériques mentionnés ci-dessus peuvent être utilisés via une connexion réseau.
+    Pour ce faire avec ce logiciel, installez le paquet non-free-plugin. Ce plugin est disponible via le EPSON
+    EPSON Download Center[1].
+
+    [1] http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+
+  LOGICIELS REQUIS
+  -----------------
+    Pour pouvoir compiler tous les composants et effectuer des tests (dans diverses configurations), un grand nombre de paquets logiciels destinés aux développeurs sont nécessaires.
+    Pour faciliter l’installation de tous ces logiciels sur votre système, les sources incluent un script permettant de les installer automatiquement (install-deps).
+

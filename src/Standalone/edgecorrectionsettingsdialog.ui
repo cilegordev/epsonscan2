@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EdgeCorrectionSettingsDialog</class>
+ <widget class="QDialog" name="EdgeCorrectionSettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>350</width>
+    <height>340</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ADVANCEDSETTING_115</string>
+  </property>
+  <widget class="QCheckBox" name="TearCorrection_checkBox">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>20</y>
+     <width>241</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <property name="focusPolicy">
+    <enum>Qt::NoFocus</enum>
+   </property>
+   <property name="text">
+    <string>ADVANCEDSETTING_116</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="EdgeFill_label">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>70</y>
+     <width>121</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ADVANCEDSETTING_040</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="EdgeFill_comb">
+   <property name="geometry">
+    <rect>
+     <x>160</x>
+     <y>70</y>
+     <width>141</width>
+     <height>23</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="OK_pushButton">
+   <property name="geometry">
+    <rect>
+     <x>90</x>
+     <y>300</y>
+     <width>101</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ES2U_MAIN_046</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="Cancel_pushButton">
+   <property name="geometry">
+    <rect>
+     <x>199</x>
+     <y>300</y>
+     <width>101</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ES2U_MAIN_047</string>
+   </property>
+  </widget>
+  <widget class="QWidget" name="layoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>120</y>
+     <width>317</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,0,0">
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelTop_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_002</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QDoubleSpinBox" name="EdgeFillLevelTop_spinBox">
+      <property name="minimumSize">
+       <size>
+        <width>65</width>
+        <height>23</height>
+       </size>
+      </property>
+      <property name="decimals">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <double>50.799999999999997</double>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelTop_unit_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_007</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="layoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>160</y>
+     <width>317</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelLeft_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_003</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QDoubleSpinBox" name="EdgeFillLevelLeft_spinBox">
+      <property name="minimumSize">
+       <size>
+        <width>65</width>
+        <height>23</height>
+       </size>
+      </property>
+      <property name="decimals">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <double>50.799999999999997</double>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelLeft_unit_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_007</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="layoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>11</x>
+     <y>200</y>
+     <width>317</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_3">
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelRight_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_004</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QDoubleSpinBox" name="EdgeFillLevelRight_spinBox">
+      <property name="minimumSize">
+       <size>
+        <width>65</width>
+        <height>23</height>
+       </size>
+      </property>
+      <property name="decimals">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <double>50.799999999999997</double>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelRight_unit_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_007</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QWidget" name="layoutWidget">
+   <property name="geometry">
+    <rect>
+     <x>12</x>
+     <y>241</y>
+     <width>317</width>
+     <height>25</height>
+    </rect>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_4">
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelBottom_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_005</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QDoubleSpinBox" name="EdgeFillLevelBottom_spinBox">
+      <property name="minimumSize">
+       <size>
+        <width>65</width>
+        <height>23</height>
+       </size>
+      </property>
+      <property name="decimals">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <double>50.799999999999997</double>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="EdgeFillLevelBottom_unit_label">
+      <property name="text">
+       <string>EDGEFILLLEVEL_007</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

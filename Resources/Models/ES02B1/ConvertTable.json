@@ -1,0 +1,634 @@
+{
+	"ParamTable": [
+		{
+			"Profile": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESProfileTable": {
+										"string": "ESProfile0102"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"GrayBalanceGamma": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESGrayBalanceGammaTable": {
+										"string": "ESProfile1072"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"USMOperation": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESUSMTable": {
+										"string": "ESUSM0031"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESUSMTable": {
+										"string": "ESUSM0008"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"ClipConst": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESClipConstTable": {
+										"string": "ESClipConst0000"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESClipConstTable": {
+										"string": "ESClipConst0001"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"ClipCorrect": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESClipCorrectTable": {
+										"string": "ESClipCorrect0000"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"ClipRevise": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESClipReviseTable": {
+										"string": "ESClipRevise0006"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESClipReviseTable": {
+										"string": "ESClipRevise0005"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"Moire": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESMoireTable": {
+										"string": "ESMoire2013"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"Descreening": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESMoireTable": {
+										"string": "ESMoire2014"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"Descreening": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESMoireTable": {
+										"string": "ESMoire2015"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"Descreening": {
+										"array": [
+											"3"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"DustRemoval": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESDustRemovalTable": {
+										"string": "ESDustRemoval0000"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"Resolution": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESResolutionTable": {
+										"string": "ESResolution0003"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"MaxResolution": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESMaxResolutionTable": {
+										"string": "ESMaxResolution0000"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"USMNoise": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESUSMNoiseTable": {
+										"string": "ESUSMNoise0006"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESUSMNoiseTable": {
+										"string": "ESUSMNoise0002"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"USMBlur": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESUSMBlurTable": {
+										"string": "ESUSMBlur0000"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"PreviewBW": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESPreviewBWTable": {
+										"string": "ESPreviewBW0002"
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"FilterSequence": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESFilterSequenceTable": {
+										"string": "ESFilterSequence0701"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"FilterSequenceType": {
+										"array": [
+											"0"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESFilterSequenceTable": {
+										"string": "ESFilterSequence0702"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"FilterSequenceType": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESFilterSequenceTable": {
+										"string": "ESFilterSequence0004"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"FilterSequenceType": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESFilterSequenceTable": {
+										"string": "ESFilterSequence0703"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"FilterSequenceType": {
+										"array": [
+											"3"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESFilterSequenceTable": {
+										"string": "ESFilterSequence0700"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"FilterSequenceType": {
+										"array": [
+											"4"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			],
+			"DefaultLUT": [
+				[
+					[
+						{
+							"SetParam": [
+								{
+									"ESDefaultLUTTable": {
+										"string": "ESLUT0001"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									},
+									"ESPhotoDocumentType": {
+										"array": [
+											"0"
+										]
+									},
+									"ESPhotoGamma": {
+										"array": [
+											"0"
+										]
+									},
+									"ESPhotoColorManagement": {
+										"array": [
+											"0"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESDefaultLUTTable": {
+										"string": "ESLUT0002"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									},
+									"ESPhotoDocumentType": {
+										"array": [
+											"0"
+										]
+									},
+									"ESPhotoGamma": {
+										"array": [
+											"1"
+										]
+									},
+									"ESPhotoColorManagement": {
+										"array": [
+											"0"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESDefaultLUTTable": {
+										"string": "ESLUT0033"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									},
+									"ESDocDocumentSource": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESDefaultLUTTable": {
+										"string": "ESLUT0033"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"1"
+										]
+									},
+									"ESDocDocumentSource": {
+										"array": [
+											"2"
+										]
+									}
+								}
+							]
+						}
+					],
+					[
+						{
+							"SetParam": [
+								{
+									"ESDefaultLUTTable": {
+										"string": "ESLUT0002"
+									}
+								}
+							],
+							"ConditionParam": [
+								{
+									"ESCurrentMode": {
+										"array": [
+											"2"
+										]
+									},
+									"ESPhotoDocumentType": {
+										"array": [
+											"0"
+										]
+									},
+									"ESPhotoColorManagement": {
+										"array": [
+											"1"
+										]
+									}
+								}
+							]
+						}
+					]
+				]
+			]
+		}
+	],
+	"__version": [
+		{
+			"Data Version": {
+				"string": "1.00"
+			},
+			"Format Version": {
+				"string": "1.00"
+			}
+		}
+	]
+}
