@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Each entry runs inside its own distribution container through "docker run".
+  # The Ubuntu runner only hosts Docker. To add a target, add one line.
+  build:
+    name: ${{ matrix.distro }} / ${{ matrix.compiler }} / ${{ matrix.type }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { distro: debian-13, image: "debian:trixie", compiler: gcc, type: Release }
+          - { distro: debian-13, image: "debian:trixie", compiler: clang, type: Release }
+          - { distro: fedora-45, image: "fedora:45", compiler: gcc, type: Release }
+          - { distro: fedora-45, image: "fedora:45", compiler: clang, type: Release }
+          - { distro: archlinux, image: "archlinux:base-devel", compiler: gcc, type: Release }
+          - { distro: archlinux, image: "archlinux:base-devel", compiler: clang, type: Release }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build, install and smoke test
+        run: |
+          mkdir -p ci-logs
+          docker run --rm \
+            -v "$PWD:/src:ro" -v "$PWD/ci-logs:/logs" \
+            -e COMPILER="${{ matrix.compiler }}" -e BUILD_TYPE="${{ matrix.type }}" \
+            "${{ matrix.image }}" bash /src/.github/scripts/build-and-test.sh
+
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: log-${{ matrix.distro }}-${{ matrix.compiler }}-${{ matrix.type }}
+          path: ci-logs/
+
+  rpm:
+    name: RPM / fedora-45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build RPM from epsonscan2.spec and install it
+        run: |
+          mkdir -p ci-out
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/ci-out:/out" \
+            "fedora:45" bash /src/.github/scripts/build-rpm.sh
+
+      - name: Upload RPM and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rpm-fedora-45
+          path: ci-out/
+
+  # Make this job the only "required status check" in branch protection.
+  success:
+    name: CI passed
+    if: always()
+    needs: [build, rpm]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check the result of every job
+        run: |
+          echo "build=${{ needs.build.result }} rpm=${{ needs.rpm.result }}"
+          test "${{ needs.build.result }}" = success
+          test "${{ needs.rpm.result }}" = success

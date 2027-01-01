@@ -8,7 +8,8 @@ Summary:        Epson Scan 2 scanner utility
 License:        LGPL-2.1-or-later
 URL:            https://download-center.epson.com
 Source0:        %{name}-%{version}-1.src.tar.gz
-BuildRequires:  build-essential
+BuildRequires:  gcc
+BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  boost-devel
@@ -16,7 +17,7 @@ BuildRequires:  libjpeg-turbo-devel
 BuildRequires:  libpng-devel
 BuildRequires:  libtiff-devel
 BuildRequires:  zlib-devel
-BuildRequires:  libusb-devel
+BuildRequires:  libusb1-devel
 BuildRequires:  systemd-devel
 Requires:       qt6-qtbase-gui
 

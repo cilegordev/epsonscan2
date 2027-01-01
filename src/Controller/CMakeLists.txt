@@ -24,7 +24,6 @@ LINK_DIRECTORIES(${CMAKE_CURRENT_SOURCE_DIR}/../CommonUtility/Linux)
 
 PROJECT(epsonscan2)
 
-add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
 INCLUDE_DIRECTORIES(
 ../
@@ -48,6 +47,15 @@ INCLUDE_DIRECTORIES(
 ../../thirdparty/sha1
 ./Src/KeysValues/All/TextEnhance/
 )
+# The bundled zlib needs <unistd.h> for read/close/lseek. Without it GCC 14+ and
+# Clang 16+ reject the code (implicit function declaration).
+set_source_files_properties(
+	../../thirdparty/zlib/gzlib.c
+	../../thirdparty/zlib/gzread.c
+	../../thirdparty/zlib/gzwrite.c
+	PROPERTIES COMPILE_DEFINITIONS HAVE_UNISTD_H=1
+)
+
 ADD_LIBRARY(epsonscan2 SHARED
 ./Src/EntryPoints.cpp
 ./Src/Controller.cpp 

@@ -19,7 +19,6 @@
 # プロジェクト名
 PROJECT(commonutility)
 
-add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
 # ビルドするためにインクルードするヘッダーファイルの場所
 INCLUDE_DIRECTORIES(

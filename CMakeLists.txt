@@ -18,19 +18,14 @@
 
 project (epsonscan2)
 set (CMAKE_INSTALL_PREFIX "/usr")
-cmake_minimum_required (VERSION 2.8.12.2)
+cmake_minimum_required (VERSION 2.8.12.2...3.10)
 
 include(GNUInstallDirs)
 
-if (DEFINED ENV{BUILD_TYPE})
-
-if (${BUILD_TYPE} STREQUAL "Release")
-set(CMAKE_BUILD_TYPE Release)
-elseif (${BUILD_TYPE} STREQUAL "Debug")
-set(CMAKE_BUILD_TYPE Debug)
-endif ()
-
-else ()
+# BUILD_TYPE from the environment wins, then -DCMAKE_BUILD_TYPE, then Release.
+if ("$ENV{BUILD_TYPE}" STREQUAL "Release" OR "$ENV{BUILD_TYPE}" STREQUAL "Debug")
+set(CMAKE_BUILD_TYPE $ENV{BUILD_TYPE})
+elseif (NOT CMAKE_BUILD_TYPE)
 set(CMAKE_BUILD_TYPE Release)
 endif()
 

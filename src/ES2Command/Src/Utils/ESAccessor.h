@@ -187,7 +187,7 @@ protected:
 		{
 		}
 		CSetterFunc(const CSetterFunc& rhs)
-			: m_func(rhs.func)
+			: m_func(rhs.m_func)
 		{
 		}
 		virtual ISetterFunc* Clone()

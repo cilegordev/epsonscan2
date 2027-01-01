@@ -16,7 +16,7 @@
 #  
 #  CMakeLists.txt -- template and derived ESC/I ESC/I-2 protocol commands
 
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 2.8...3.10)
 
 configure_file (${CMAKE_CURRENT_SOURCE_DIR}/Config.h.in
 	  	  	    ${CMAKE_CURRENT_SOURCE_DIR}/Include/Config.h)

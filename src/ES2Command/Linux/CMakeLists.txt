@@ -19,7 +19,6 @@
 # プロジェクト名
 PROJECT(es2command)
 
-add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
 if(COMMAND cmake_policy)
       cmake_policy(SET CMP0003 NEW)  

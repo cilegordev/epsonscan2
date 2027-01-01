@@ -14,7 +14,6 @@
 
 #include <string>
 #include <sstream>
-#define BOOST_NO_CXX11_RVALUE_REFERENCES 1
 #include <boost/any.hpp>
 //#include <boost/unordered_map.hpp
 #include <unordered_map>

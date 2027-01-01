@@ -1,7 +1,6 @@
 #include "defaultsettings.h"
 
 #include <fstream>
-#define BOOST_NO_CXX11_RVALUE_REFERENCES 1
 #include <boost/any.hpp>
 #include <utils/PathUtils.h>
 

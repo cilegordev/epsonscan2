@@ -17,7 +17,7 @@
 #  CMakeLists.txt -- template and derived ESC/I ESC/I-2 protocol commands
 
 PROJECT(es2standalone)
-cmake_minimum_required (VERSION 2.8.10.2)
+cmake_minimum_required (VERSION 2.8.10.2...3.10)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)
@@ -28,7 +28,6 @@ find_package(Qt6 REQUIRED COMPONENTS Core)
 find_package(Qt6 REQUIRED COMPONENTS Gui)
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
-add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
 INCLUDE_DIRECTORIES(
 ../

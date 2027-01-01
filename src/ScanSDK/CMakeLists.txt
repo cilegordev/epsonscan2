@@ -17,11 +17,10 @@
 #  CMakeLists.txt -- template and derived ESC/I ESC/I-2 protocol commands
 
 PROJECT(epsonscansdk)
-cmake_minimum_required (VERSION 2.8.10.2)
+cmake_minimum_required (VERSION 2.8.10.2...3.10)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-add_definitions(-DBOOST_NO_CXX11_RVALUE_REFERENCES=1)
 
 ADD_LIBRARY(epsonscansdk SHARED
 #add_executable(epsonscansdk

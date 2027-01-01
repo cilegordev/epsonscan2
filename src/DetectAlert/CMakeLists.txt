@@ -17,7 +17,7 @@
 #  CMakeLists.txt -- template and derived ESC/I ESC/I-2 protocol commands
 
 PROJECT(detectalert)
-cmake_minimum_required (VERSION 2.8.10.2)
+cmake_minimum_required (VERSION 2.8.10.2...3.10)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)

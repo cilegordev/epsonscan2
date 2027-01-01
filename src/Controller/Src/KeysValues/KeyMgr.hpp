@@ -1,5 +1,4 @@
 #pragma once
-#define BOOST_NO_CXX11_RVALUE_REFERENCES 1
 #include <ESCommonTypedef.h>
 #include "EpsonScan2.h"
 #include "KeyDataProvider.hpp"
