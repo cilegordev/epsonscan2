@@ -73,7 +73,7 @@ typedef enum {
  *  The const_delete() is meant for those rare cases where you need to
  *  clean up const t* typed memory areas.
  */
-#define delete(p)               do { if (p) free (p); p = 0; } while (0)
+#define free_and_null(p)        do { if (p) free (p); p = 0; } while (0)
 #define const_delete(p,t)       do { if (p) free ((t) p); p = 0; } while (0)
 
 

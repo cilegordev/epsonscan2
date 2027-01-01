@@ -47,35 +47,43 @@ jobs:
           name: log-${{ matrix.distro }}-${{ matrix.compiler }}-${{ matrix.type }}
           path: ci-logs/
 
-  rpm:
-    name: RPM / fedora-45
+  # Build the native package of each distribution, install it and smoke test it.
+  package:
+    name: ${{ matrix.format }} package / ${{ matrix.distro }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { format: deb, distro: debian-13, image: "debian:trixie" }
+          - { format: rpm, distro: fedora-45, image: "fedora:45" }
+          - { format: arch, distro: archlinux, image: "archlinux:base-devel" }
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build RPM from epsonscan2.spec and install it
+      - name: Build, install and smoke test the package
         run: |
           mkdir -p ci-out
           docker run --rm -v "$PWD:/src:ro" -v "$PWD/ci-out:/out" \
-            "fedora:45" bash /src/.github/scripts/build-rpm.sh
+            "${{ matrix.image }}" bash "/src/.github/scripts/build-${{ matrix.format }}.sh"
 
-      - name: Upload RPM and logs
+      - name: Upload package and logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: rpm-fedora-45
+          name: ${{ matrix.format }}-${{ matrix.distro }}
           path: ci-out/
 
   # Make this job the only "required status check" in branch protection.
   success:
     name: CI passed
     if: always()
-    needs: [build, rpm]
+    needs: [build, package]
     runs-on: ubuntu-24.04
     steps:
       - name: Check the result of every job
         run: |
-          echo "build=${{ needs.build.result }} rpm=${{ needs.rpm.result }}"
+          echo "build=${{ needs.build.result }} package=${{ needs.package.result }}"
           test "${{ needs.build.result }}" = success
-          test "${{ needs.rpm.result }}" = success
+          test "${{ needs.package.result }}" = success

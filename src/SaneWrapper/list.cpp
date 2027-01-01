@@ -102,11 +102,11 @@ void list_destroy (list* lst, void (*dtor)(void*))
       (*dtor) (entry->data);
     
     tmp = entry->next;
-    delete (entry);
+    free_and_null (entry);
     entry = tmp;
   }
 
-  delete (lst);
+  free_and_null (lst);
 }
 
 /*! Adds a new element to the end of the list.

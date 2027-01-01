@@ -1,0 +1,45 @@
+pkgname=epsonscan2
+pkgver=6.7.94.0
+pkgrel=1
+pkgdesc='Epson Scan 2 scanner application and SANE backend'
+arch=('x86_64')
+url='https://download-center.epson.com'
+license=('LGPL-2.1-or-later')
+depends=('qt6-base' 'libjpeg-turbo' 'libpng' 'libtiff' 'zlib' 'libusb' 'systemd-libs' 'sane')
+makedepends=('cmake' 'ninja' 'boost')
+options=('!debug' '!lto')
+# A tarball of this repository, placed next to this file.
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  # install(CODE) ignores DESTDIR, so package() creates the SANE symlinks.
+  sed -i '/^install(CODE/d' CMakeLists.txt
+  sed -i 's|/tmp/build)|${CMAKE_BINARY_DIR}/out)|' CMakeLists.txt
+}
+
+build() {
+  cmake -S "$pkgname-$pkgver" -B build -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  cd "$pkgname-$pkgver"
+
+  install -d "$pkgdir/usr/lib/udev/rules.d" "$pkgdir/usr/lib/sane"
+  mv "$pkgdir/lib/udev/rules.d/60-epsonscan2.rules" "$pkgdir/usr/lib/udev/rules.d/"
+  rm -rf "$pkgdir/lib" "$pkgdir"/usr/share/doc/epsonscan2-*
+
+  local suffix
+  for suffix in 1 1.0.0; do
+    ln -s ../epsonscan2/libsane-epsonscan2.so "$pkgdir/usr/lib/sane/libsane-epsonscan2.so.$suffix"
+  done
+
+  install -Dm644 desktop/rpm/x86_64/epsonscan2.desktop "$pkgdir/usr/share/applications/epsonscan2.desktop"
+  sed -i 's|^Icon=.*|Icon=/usr/lib/epsonscan2/Resources/Icons/escan2_app.png|' \
+    "$pkgdir/usr/share/applications/epsonscan2.desktop"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" COPYING LICENSE
+}

@@ -135,11 +135,11 @@ sane_exit (void)
   //! \todo  Add bit flipping support to log::category
   // log::matching &= ~log::SANE_BACKEND;
 
-  delete (epson_backend->dev_list);
+  free_and_null (epson_backend->dev_list);
   list_destroy (epson_backend->sane_dev, be_sane_dev_dtor);
 
   if(epson_backend){
-    delete (epson_backend);
+    free_and_null (epson_backend);
     epson_backend = NULL;
   }
 
@@ -285,7 +285,7 @@ typedef struct {
 
     if (epson_backend->sane_dev)
     {
-      delete (epson_backend->dev_list);
+      free_and_null (epson_backend->dev_list);
       list_destroy (epson_backend->sane_dev, be_sane_dev_dtor);
     }
     epson_backend->sane_dev = sane_dev;
